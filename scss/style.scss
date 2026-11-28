@@ -65,7 +65,13 @@ ul {
     list-style: none;
 }
 
+// アイコンフォントは非同期読み込みのため、読み込み前に "arrow_downward" などの文字が見えないよう1文字分に切り取る
 .material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    overflow: hidden;
+    white-space: nowrap;
     font-size: 15px;
     line-height: 1;
     font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 20;
