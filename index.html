@@ -28,8 +28,10 @@
     <!-- Webフォントは表示をブロックしないよう非同期で読み込む（読み込み後に media を all に切り替える） -->
     <link rel="stylesheet" media="print" onload="this.media='all'"
         href="https://fonts.googleapis.com/css2?family=Kaisei+Opti:wght@400;500;700&family=Playfair+Display:wght@600&display=swap">
-    <link rel="stylesheet" media="print" onload="this.media='all'"
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..700,0,0&icon_names=arrow_downward,campaign,expand_more,open_in_new,photo_camera,shopping_bag&display=block">
+    <!-- アイコンは swap で読み込み、フォントが届いたら html に .icons-ready を付けて表示する（それまでは CSS で透明） -->
+    <link rel="stylesheet" media="print"
+        onload="this.media='all';document.fonts.load('15px Material Symbols Outlined','arrow_downward').then(function(){document.documentElement.classList.add('icons-ready')})"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..700,0,0&icon_names=arrow_downward,campaign,expand_more,open_in_new,photo_camera,shopping_bag&display=swap">
     <noscript>
         <link rel="stylesheet"
             href="https://fonts.googleapis.com/css2?family=Kaisei+Opti:wght@400;500;700&family=Playfair+Display:wght@600&display=swap">
@@ -161,7 +163,7 @@
                         <p class="menuCard-desc">懐かしさと<wbr>かわいさが<wbr>詰まった、<wbr>喫茶店の定番。</p>
                     </article>
                     <article class="menuCard -large">
-                        <div class="menuCard-img -pudding">
+                        <div class="menuCard-img">
                             <img src="./img/pudding-menu.webp" alt="さくらんぼとホイップをのせた、銀の器の固めのプリン" width="1120" height="700" loading="lazy">
                         </div>
                         <div class="menuCard-head">
@@ -177,7 +179,7 @@
 
                 <div class="menu-row -sub">
                     <article class="menuCard">
-                        <div class="menuCard-img -coffee">
+                        <div class="menuCard-img">
                             <img src="./img/menu-coffee.webp" alt="白いカップに入った自家焙煎ブレンド珈琲" width="1120" height="700" loading="lazy">
                         </div>
                         <div class="menuCard-body">
@@ -192,7 +194,7 @@
                         </div>
                     </article>
                     <article class="menuCard -limited">
-                        <div class="menuCard-img -milkshake">
+                        <div class="menuCard-img">
                             <img src="./img/menu-milkshake.webp" alt="冬の限定メニュー ホットミルクセーキ" width="1120" height="700" loading="lazy">
                         </div>
                         <div class="menuCard-body">
@@ -286,7 +288,7 @@
 
                     <div class="accessCard-info">
                         <div class="accessCard-head">
-                            <svg class="accessCard-bird" width="64" height="44" viewBox="-90 -50 190 125" aria-hidden="true"><g fill="#4B2E22"><path d="M-95 62 Q-20 50 95 66" stroke="#4B2E22" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-38 22 L-78 6 L-74 20 L-82 30 L-40 36 Z"/><ellipse cx="0" cy="18" rx="46" ry="38"/><circle cx="30" cy="-18" r="26"/><ellipse cx="14" cy="30" rx="26" ry="20" fill="#F7EEDC"/><path d="M-30 4 Q0 -4 14 16 Q-6 36 -34 30 Z" stroke="#F7EEDC" stroke-width="3"/><path d="M54 -20 L72 -14 L54 -8 Z"/><circle cx="38" cy="-22" r="4.5" fill="#F7EEDC"/><circle cx="39" cy="-22" r="2"/><circle cx="34" cy="-6" r="6" fill="#A8453C"/></g></svg>
+                            <svg width="64" height="44" viewBox="-90 -50 190 125" aria-hidden="true"><g fill="#4B2E22"><path d="M-95 62 Q-20 50 95 66" stroke="#4B2E22" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-38 22 L-78 6 L-74 20 L-82 30 L-40 36 Z"/><ellipse cx="0" cy="18" rx="46" ry="38"/><circle cx="30" cy="-18" r="26"/><ellipse cx="14" cy="30" rx="26" ry="20" fill="#F7EEDC"/><path d="M-30 4 Q0 -4 14 16 Q-6 36 -34 30 Z" stroke="#F7EEDC" stroke-width="3"/><path d="M54 -20 L72 -14 L54 -8 Z"/><circle cx="38" cy="-22" r="4.5" fill="#F7EEDC"/><circle cx="39" cy="-22" r="2"/><circle cx="34" cy="-6" r="6" fill="#A8453C"/></g></svg>
                             <p class="accessCard-name">純喫茶ことり</p>
                         </div>
                         <dl class="accessCard-hours">

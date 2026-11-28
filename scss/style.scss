@@ -75,6 +75,11 @@ ul {
     font-size: 15px;
     line-height: 1;
     font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 20;
+
+    // フォントが届くまでは透明にして、代わりのフォントの文字を見せない（JSがないときは常に表示）
+    .js:not(.icons-ready) & {
+        visibility: hidden;
+    }
 }
 
 // =====================================
