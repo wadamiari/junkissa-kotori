@@ -1,0 +1,1270 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+// =====================================
+// 目次
+// =====================================
+// 0. 設定ファイル
+//    _variables.scss … 色・フォント・幅・ブレイクポイント・角丸
+//    _mixins.scss    … sp / hover / text-link / nav-text / paper-frame
+// 1. Base ........ :root / html / body / img / a / ul / アイコン
+// 2. Common ...... セクション共通の幅・余白 / .secTitle / .btn / .logo
+// 3. Header ...... .header / .gnav / .menuBtn
+// 4. Hero ........ .hero（FV）/ .notice（お知らせ）
+// 5. Story ....... .story（こだわり・手紙）
+// 6. Menu ........ .menu / .menuCard
+// 7. Online shop . .shop
+// 8. Instagram ... .insta
+// 9. Access ...... .access / .accessCard / .photos / .photo
+// 10. Footer ..... .footer
+// 11. SP ......... スマホ（767px以下）のレイアウト変更
+// =====================================
+
+// =====================================
+// 1. Base
+// =====================================
+:root {
+    // セクションとセクションの間の余白（全セクション共通。スマホは下の SP で小さくする）
+    --section-space: 240px; // 11/26 セクション間を広げる（旧120px）
+}
+
+html {
+    // ページ内リンクをスムーズにスクロールし、ヘッダーの分だけ上をあけて止める
+    scroll-behavior: smooth;
+    scroll-padding-top: 65px;
+}
+
+body {
+    background: v.$color-base;
+    color: v.$color-text;
+    font-family: v.$font-base;
+    font-size: 16px;
+    line-height: 1.7;
+    letter-spacing: 0.2px;
+    // Macのブラウザでは、文字が少し太く、滲んだように見えることがあるため、指定。
+    -webkit-font-smoothing: antialiased;
+    // 日本語を文字の途中で折り返さず、スペースと HTML の <wbr>（文節の区切り）でだけ折り返す
+    // それでも入りきらないときだけ、はみ出さないよう どこででも折り返す
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+ul {
+    list-style: none;
+}
+
+.material-symbols-outlined {
+    font-size: 15px;
+    line-height: 1;
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 20;
+}
+
+// =====================================
+// 2. Common
+// =====================================
+
+// セクションの幅と上下の余白（最大984px。画面が狭いときは左右20pxの余白を残す）
+.story,
+.menu,
+.shop,
+.insta,
+.access {
+    width: min(984px, 100% - 40px);
+    margin: var(--section-space) auto;
+}
+
+// セクション見出し（英字＋和文＋飾り罫）
+.secTitle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+
+    &-en {
+        font-family: v.$font-en;
+        font-weight: 600;
+        font-size: 13px;
+        line-height: 18px;
+        letter-spacing: 1.3px;
+        // HTMLは「Our Story」と書き、表示だけ大文字に（読み上げソフトが1文字ずつ読むのを防ぐ）
+        text-transform: uppercase;
+        color: v.$color-brown;
+    }
+
+    &-ja {
+        font-weight: 700;
+        font-size: 28px;
+        line-height: 38px;
+        letter-spacing: 0.5px;
+    }
+
+    // ── ● ──
+    &-deco {
+        position: relative;
+        display: block;
+        width: 6px;
+        height: 6px;
+        margin: 12px auto 4px;
+        border-radius: 50%;
+        background: v.$color-gold;
+
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 40px;
+            height: 1px;
+            background: v.$color-gold;
+        }
+
+        &::before {
+            right: calc(100% + 8px);
+        }
+
+        &::after {
+            left: calc(100% + 8px);
+        }
+    }
+}
+
+// ボタン
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border: 1px solid v.$color-gold;
+    border-radius: 6px;
+    // えんじは「営業時間・アクセス」ボタン（-primary）だけに使う。ほかはこげ茶（11/26）
+    background: v.$color-brown;
+    color: v.$color-paper;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 20px;
+    letter-spacing: 0.5px;
+
+    @include m.hover {
+        opacity: 0.85;
+    }
+
+    // 一番目立たせたいボタン（えんじ・少し大きめ）
+    &.-primary {
+        gap: 12px;
+        min-width: 300px;
+        padding: 20px 40px;
+        border: 0;
+        background: v.$color-red;
+        font-size: 20px;
+        line-height: 26px;
+        letter-spacing: 1.5px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+
+        // 下向き矢印をゆっくり上下に動かして「押すと下へ進む」ことを伝える
+        .btn-icon {
+            font-size: 22px;
+            animation: btn-arrow 1.6s ease-in-out infinite;
+
+            @media (prefers-reduced-motion: reduce) {
+                animation: none;
+            }
+        }
+    }
+
+    // FVの2つ目のボタンは控えめに（線だけ）して、営業時間・アクセスを主役にする
+    &.-ghost {
+        padding: 16px 28px;
+        border: 1px solid v.$color-base;
+        background: rgba(v.$color-text, 0.35);
+        color: v.$color-base;
+        font-size: 16px;
+        line-height: 24px;
+        letter-spacing: 1px;
+    }
+}
+
+@keyframes btn-arrow {
+    0%, 100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 4px;
+    }
+}
+
+// ロゴ
+.logo {
+    display: inline-flex;
+    flex-direction: column;
+
+    @include m.hover {
+        opacity: 0.8;
+    }
+
+    > img {
+        width: 96px; // ヘッダーを高くした分、ロゴも少し大きく（11/26）
+    }
+}
+
+// =====================================
+// 3. Header
+// =====================================
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: v.$color-brown;
+
+    &-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: v.$inner-width;
+        height: 80px; // 11/26 64px → 80px
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    // h1 の標準の文字サイズで行の高さが変わらないよう flex にする
+    &-logo {
+        display: flex;
+    }
+}
+
+.gnav {
+    &-list {
+        display: flex;
+        gap: 24px;
+    }
+
+    &-link {
+        color: v.$color-base;
+        @include m.nav-text;
+    }
+}
+
+// ハンバーガーメニューのボタン（スマホだけ表示）
+.menuBtn {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+
+    &-bar {
+        display: block;
+        width: 24px;
+        height: 2px;
+        border-radius: 1px;
+        background: v.$color-base;
+        transition: translate 0.2s, rotate 0.2s, opacity 0.2s;
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+    }
+
+    // 開いているときは3本線を × にする（線の間隔 = 高さ2px + gap 6px = 8px）
+    .header.is-open & {
+        .menuBtn-bar:nth-child(1) {
+            translate: 0 8px;
+            rotate: 45deg;
+        }
+
+        .menuBtn-bar:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menuBtn-bar:nth-child(3) {
+            translate: 0 -8px;
+            rotate: -45deg;
+        }
+    }
+}
+
+// =====================================
+// 4. Hero
+// =====================================
+.hero {
+    position: relative;
+    display: flex;
+    // 画面の高さからヘッダーの分を引いて、ファーストビューをちょうど埋める
+    // （--hero-offset は js/main.js で設定。JSが動かないときは画面の高さそのまま）
+    // svh = アドレスバーが出ている状態の画面の高さ（スクロールで高さが変わらない）
+    min-height: calc(100svh - var(--hero-offset, 0px));
+    overflow: hidden;
+    background: v.$color-text;
+
+    // 写真：窓辺のプリン
+    // PCは縦長の写真を右側に大きく置き、左端をぼかして背景になじませる（スマホは全面）
+    &-bg {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 60%;
+        height: 100%;
+        object-fit: cover;
+        mask-image: linear-gradient(to right, transparent 0%, #000 8%);
+        // プリンが画面の下寄りに来るように、写真の下側を基準に切り抜く
+        object-position: center 65%;
+        // フィルムカメラ風の色味
+        filter: saturate(0.85) sepia(0.1) contrast(0.97);
+    }
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+
+    // 文字を読みやすくするため、上（コピー）と下（ボタン）を少し暗くする
+    &::before {
+        z-index: 1;
+        background: linear-gradient(
+            to bottom,
+            rgba(v.$color-text, 0.55) 0%,
+            rgba(v.$color-text, 0.1) 40%,
+            rgba(v.$color-text, 0) 60%,
+            rgba(v.$color-text, 0.75) 100%
+        );
+    }
+
+    // フィルムの粒子（グレイン）
+    &::after {
+        z-index: 2;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        background-size: 200px 200px;
+        opacity: 0.12; // 粒子の強さ
+        mix-blend-mode: overlay;
+        pointer-events: none;
+    }
+
+    // PC：左に縦書きコピー、下にボタンとお知らせ（右側は写真）
+    &-inner {
+        position: relative;
+        z-index: 3; // 粒子（::after）より手前に出す
+        display: grid;
+        grid-template-columns: auto auto 1fr;
+        grid-template-rows: 1fr auto auto;
+        width: 100%;
+        max-width: v.$inner-width;
+        margin-inline: auto;
+        padding: 72px 40px 40px;
+    }
+
+    &-catch {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: start;
+        writing-mode: vertical-rl;
+        font-weight: 700;
+        font-size: 64px;
+        line-height: 1.3;
+        letter-spacing: 0.1em;
+        color: v.$color-paper;
+        text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    // ボタンを横並びに（入りきらないときは自動で折り返す）
+    &-btns {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 20px;
+        margin-top: 32px;
+    }
+}
+
+// お知らせ：FVのボタンの下に、写真の上にそのまま文字をのせ、からし色の下線を引く（11/26）
+.notice {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: 24px;
+
+    // 期限付きのお知らせは、JSが動く環境（html.js）では最初は隠しておき、期限内のときだけ JS が .is-active を付けて表示する
+    // （期限切れのお知らせが一瞬見えてしまうのを防ぐため。JSが動かない環境では常に表示）
+    .js &[data-expires]:not(.is-active) {
+        display: none;
+    }
+
+    &-text {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 16px;
+        line-height: 26px;
+        color: v.$color-base;
+        text-align: center;
+        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    // 文字の下に下線（文字の幅だけ）
+    &-msg {
+        text-decoration: underline;
+        text-decoration-color: v.$color-gold;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 7px;
+    }
+
+    &-icon {
+        flex-shrink: 0;
+        // 行の高さを本文と同じにして、アイコンを1行目の上下中央にそろえる
+        line-height: 26px;
+        color: v.$color-gold;
+    }
+
+    // 580px以下のときだけ「お休みします。」の後で改行する
+    &-br {
+        display: none;
+
+        @media (max-width: 580px) {
+            display: inline;
+        }
+    }
+}
+
+// =====================================
+// 5. Story（こだわり）
+// =====================================
+// ご夫婦からの手紙のような一枚。見出しは枠の外（上）に置く（11/26）
+.story {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+
+    &-letter {
+        @include m.paper-frame;
+        display: flex;
+        flex-direction: column;
+        // 文章の上と、文章〜線のあいだを同じにする（11/26）
+        gap: 80px;
+        padding: 80px 80px 30px;
+    }
+
+    &-body {
+        display: flex;
+        flex-direction: column;
+        gap: 48px; // 11/26 段落のあいだを広げる（旧24px）
+        font-weight: 600;
+        font-size: 18px; // 11/26 少し大きく（旧16px）
+        line-height: 36px;
+        letter-spacing: 0.25px;
+        text-align: center;
+
+        // 幅の狭いスマホでも改行の位置が変わらないよう、画面幅に合わせて少しだけ縮める
+        @include m.sp {
+            font-size: min(17px, 4.3vw);
+            line-height: 2;
+        }
+    }
+
+    // 文章の下：プリン・小鳥・珈琲の線画
+    &-sign {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 28px;
+        padding-top: 24px;
+        border-top: 1px solid v.$color-gold;
+    }
+}
+
+// =====================================
+// 6. Menu
+// =====================================
+// 背景色・周りの枠はなし。カードの細線と値段のえんじで見せる（11/26）
+.menu {
+    &-frame {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    &-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+
+        &.-main {
+            padding-top: 8px;
+        }
+
+        &.-sub {
+            padding-top: 16px;
+        }
+    }
+
+    &-note {
+        font-size: 16px;
+        line-height: 26px;
+        color: v.$color-text-sub;
+        text-align: center;
+
+        // 700px以下のときだけ「税込です。」の後で改行する
+        &Br {
+            display: none;
+
+            @media (max-width: 700px) {
+                display: inline;
+            }
+        }
+
+        a {
+            font-weight: 700;
+            @include m.text-link;
+        }
+    }
+}
+
+.menuCard {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 16px;
+    border: 1px solid v.$color-gold;
+    border-radius: v.$radius;
+    background: v.$color-base;
+    overflow: hidden; // 写真の角を枠の角丸に合わせて切る
+
+    // 写真はカードの端まで広げ、文字の部分だけ左右に余白をつける
+    > :not(.menuCard-img) {
+        padding-inline: 16px;
+    }
+
+    &-img img {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+    }
+
+    &-body {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    // 名前・点線・値段の行
+    // 1行に入りきらないときは、点線と値段を次の行に送る（名前 ／ ----- ¥650）
+    &-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        column-gap: 6px;
+    }
+
+    &-name {
+        min-width: 0; // 名前だけでも入りきらないときは、名前を <wbr> の位置で折り返す
+        font-weight: 600;
+        font-size: 22px;
+        line-height: 32px;
+        letter-spacing: 0.25px;
+    }
+
+    // 点線＋値段（ひとまとまりで折り返す。次の行に送られたときは行いっぱいに広がる）
+    &-priceWrap {
+        flex: 1 0 auto;
+        display: flex;
+        align-items: flex-end;
+        gap: inherit;
+    }
+
+    &-line {
+        flex: 1;
+        min-width: 24px; // これより短くなるときは、点線と値段を次の行に送る
+        margin-bottom: 16px; // 名前の行の高さ(32px)の半分＝最後の行の上下中央
+        border-bottom: 1px dashed v.$color-dotline;
+    }
+
+    &-price {
+        flex-shrink: 0; // 値段は折り返さない
+        font-weight: 600;
+        font-size: 20px;
+        line-height: 32px; // 名前と同じ高さにして、下そろえでも中心がずれないようにする
+        color: v.$color-red;
+    }
+
+    &-desc {
+        font-size: 16px;
+        line-height: 27px;
+        color: v.$color-text-sub;
+    }
+
+    // 「冬の限定メニュー」：写真に重ねた丸いスタンプ（-limited のカードだけで使う）
+    &-badge {
+        position: absolute;
+        top: -14px;
+        left: -14px;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 92px;
+        height: 92px;
+        padding: 0 10px;
+        border: 2px solid v.$color-base;
+        border-radius: 50%;
+        outline: 2px solid v.$color-brown;
+        background: v.$color-brown;
+        color: v.$color-base;
+        font-weight: 700;
+        font-size: 15px;
+        line-height: 1.3;
+        letter-spacing: 0.3px;
+        text-align: center;
+        rotate: -10deg;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+
+        @include m.sp {
+            top: 10px;
+            left: 10px;
+            width: 80px;
+            height: 80px;
+            font-size: 13px;
+        }
+    }
+
+    // 上段（大きいカード）
+    &.-large {
+        gap: 8px;
+
+        .menuCard-img img {
+            aspect-ratio: 4 / 3;
+        }
+
+        .menuCard-head {
+            column-gap: 8px;
+            padding-top: 8px;
+        }
+    }
+
+    // 季節限定：色は増やさず「太い枠・ずらし影・丸いスタンプ」で目立たせる（11/26）
+    &.-limited {
+        position: relative;
+        overflow: visible; // スタンプを角からはみ出させる
+        border: 2px solid v.$color-brown;
+        box-shadow: 6px 6px 0 v.$color-brown;
+
+        .menuCard-img {
+            overflow: hidden;
+            border-radius: v.$radius - 2px v.$radius - 2px 0 0;
+        }
+
+        .menuCard-body {
+            margin-top: -16px;
+            padding-top: 16px;
+            padding-bottom: 4px;
+            border-top: 4px solid v.$color-gold;
+        }
+
+        .menuCard-name {
+            font-size: 24px;
+        }
+    }
+}
+
+// =====================================
+// 7. Online shop
+// =====================================
+.shop {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+
+    // 豆袋のラベルと同じ二重線の枠の中に、写真と文章を並べる（11/26）
+    &-content {
+        @include m.paper-frame;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 24px 32px;
+        padding: 60px;
+    }
+
+    // ボタンは写真と文章の下、枠の左右中央に置く（11/26）
+    &-btn {
+        grid-column: 1 / -1;
+        justify-self: center;
+    }
+
+    // 写真の四辺をうっすらぼかして、背景のクリームとの境目を見えなくする
+    &-img img {
+        width: 100%;
+        mask-image:
+            linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent),
+            linear-gradient(to bottom, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+        mask-composite: intersect;
+    }
+
+    &-body {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    &-title {
+        font-weight: 600;
+        font-size: 20px;
+        line-height: 28px;
+        letter-spacing: 0.25px;
+    }
+
+    &-text {
+        font-size: 16px;
+        line-height: 27px;
+        color: v.$color-text-sub;
+    }
+}
+
+// =====================================
+// 8. Instagram（11/26 追加）
+// =====================================
+// 投稿の写真を3列に並べ、からし色の細い線で囲む
+.insta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    width: min(760px, 100% - 40px);
+
+    &-head {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        text-align: center;
+    }
+
+    &-account {
+        font-family: v.$font-en;
+        font-weight: 600;
+        font-size: 20px;
+        letter-spacing: 0.06em;
+        color: v.$color-brown;
+    }
+
+    &-text {
+        font-size: 15px;
+        line-height: 1.8;
+        color: v.$color-text-sub;
+    }
+
+    &-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        width: 100%;
+
+        a {
+            display: block;
+            overflow: hidden;
+            border: 1px solid v.$color-gold;
+            border-radius: 8px;
+
+            @include m.hover {
+                img {
+                    scale: 1.05;
+                }
+            }
+        }
+
+        img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            transition: scale 0.4s;
+        }
+
+        @include m.sp {
+            grid-template-columns: repeat(2, 1fr); // 11/26 スマホは横2×縦3
+            gap: 8px;
+
+            a {
+                border-radius: 4px;
+            }
+        }
+    }
+
+    &-btn {
+        min-width: 280px;
+    }
+}
+
+// =====================================
+// 9. Access
+// =====================================
+.access-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+// 「ことりのショップカード」1枚にまとめる（11/26）
+// 左に手描き地図、右に営業時間と店舗情報、下に外観の写真（開閉）
+.accessCard {
+    @include m.paper-frame;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 32px 40px;
+    padding: 40px;
+
+    > * {
+        min-width: 0;
+    }
+
+    // 地図（切れないよう横長の比率のまま）
+    &-map {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 10px;
+
+        .map-area {
+            aspect-ratio: 8 / 5;
+            border: 1px solid v.$color-gold;
+            border-radius: v.$radius - 8px;
+            background: url(../img/map.svg) center / cover no-repeat, v.$color-base;
+        }
+    }
+
+    &-mapLink {
+        align-self: flex-end;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-weight: 500;
+        font-size: 14px;
+        @include m.text-link(3px);
+
+        .material-symbols-outlined {
+            font-size: 14px;
+        }
+    }
+
+    &-info {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    // 小鳥＋店名
+    &-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid v.$color-gold;
+    }
+
+    &-name {
+        font-weight: 700;
+        font-size: 22px;
+        letter-spacing: 0.15em;
+    }
+
+    // 営業時間・定休日（カードの中で一番大きく）
+    &-hours {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 6px 20px;
+
+        > div {
+            display: contents;
+        }
+
+        dt {
+            align-self: center;
+            padding: 2px 10px;
+            border: 1px solid v.$color-brown;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 14px;
+            color: v.$color-brown;
+            text-align: center;
+        }
+
+        dd {
+            font-weight: 700;
+            font-size: 38px; // 11/26 もう少し目立たせる（旧30px）
+            line-height: 1.25;
+            letter-spacing: 0.04em;
+            color: v.$color-red; // 11/26 時間と定休日はえんじ
+
+            @include m.sp {
+                font-size: 32px; // 旧26px
+            }
+        }
+    }
+
+    &-holiday {
+        margin-top: -8px;
+        font-size: 14px;
+        color: v.$color-text-sub;
+    }
+
+    // 住所・電話・最寄り駅
+    &-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 14px;
+        border-top: 1px dashed v.$color-dotline;
+
+        > div {
+            display: grid;
+            grid-template-columns: 5em 1fr;
+            gap: 12px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        dt {
+            font-weight: 500;
+            color: v.$color-brown;
+        }
+    }
+
+    // 外観の写真：見たい人だけが開く（<details>）
+    &-photos {
+        grid-column: 1 / -1;
+        padding-top: 20px;
+        border-top: 1px solid v.$color-gold;
+
+        summary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: fit-content;
+            margin: 0 auto;
+            padding: 10px 24px;
+            border: 1px solid v.$color-brown;
+            border-radius: 999px;
+            background: v.$color-brown; // 11/26 こげ茶の地にクリームの文字
+            font-weight: 700;
+            font-size: 15px;
+            color: v.$color-base;
+            list-style: none;
+            cursor: pointer;
+
+            &::-webkit-details-marker {
+                display: none;
+            }
+
+            @include m.hover {
+                background: v.$color-text;
+            }
+        }
+
+        &[open] summary .material-symbols-outlined {
+            rotate: 180deg;
+        }
+    }
+
+    @include m.sp {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 28px 22px;
+    }
+}
+
+// 外観の写真（上に大きい1枚、下に2枚横並び）
+.photos {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 20px;
+
+    &-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+    }
+}
+
+.photo {
+    border: 1px solid v.$color-gold;
+    border-radius: v.$radius;
+    background: v.$color-base;
+    overflow: hidden; // 写真の角を枠の角丸に合わせて切る
+
+    // 写真は枠いっぱいに広げる（下段の2枚は 3:2）
+    &-img {
+        img {
+            width: 100%;
+            aspect-ratio: 3 / 2;
+            object-fit: cover;
+        }
+
+        // 看板と入り口：横幅いっぱいで一番大きく見せる（スマホは3枚とも 3:2）
+        &.-wide img {
+            aspect-ratio: 16 / 9;
+
+            @include m.sp {
+                aspect-ratio: 3 / 2;
+            }
+        }
+    }
+
+    &-caption {
+        padding: 8px;
+        font-size: 16px;
+        line-height: 26px;
+        color: v.$color-text-sub;
+        text-align: center;
+
+        // スマホはキャプションを1行に収めて、3枚の枠の高さをそろえる
+        @include m.sp {
+            font-size: 14px;
+            white-space: nowrap;
+        }
+    }
+}
+
+// =====================================
+// 10. Footer
+// =====================================
+.footer {
+    padding-top: 2px;
+    border-top: 2px solid v.$color-gold;
+    background: v.$color-brown;
+    color: v.$color-base;
+
+    &-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        max-width: v.$inner-width;
+        margin: 0 auto;
+        padding: 32px 20px;
+        text-align: center;
+    }
+
+    &-logo {
+        display: flex;
+        flex-direction: column;
+
+        img {
+            width: 80px;
+        }
+    }
+
+    &-address {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 16px;
+        line-height: 26px;
+    }
+
+    &-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 24px;
+        padding-top: 4px;
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            @include m.nav-text;
+        }
+    }
+
+    &-copy {
+        width: 100%;
+        max-width: 320px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(v.$color-gold, 0.3);
+        font-size: 13px;
+        line-height: 20px;
+        color: v.$color-gold;
+
+        small {
+            font-size: inherit;
+        }
+    }
+}
+
+// =====================================
+// 11. SP（デザインはPCのみのため簡易対応）
+// =====================================
+@include m.sp {
+    :root {
+        --section-space: 144px; // 11/26 旧80px
+    }
+
+    // スマホは左右16pxの余白（Instagramは760px基準のまま）
+    .story,
+    .menu,
+    .shop,
+    .access {
+        width: calc(100% - 32px);
+    }
+
+    // --- Header ---
+    .header-inner {
+        padding: 0 8px 0 16px; // 右はボタンの余白があるので詰める
+    }
+
+    .menuBtn {
+        display: flex;
+    }
+
+    // メニューはヘッダーの下に重ねて出す（ヘッダーの高さは変わらない）
+    .gnav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: v.$color-brown;
+        border-bottom: 1px solid v.$color-gold;
+        visibility: hidden;
+        opacity: 0;
+        transition: opacity 0.2s, visibility 0.2s;
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+
+        .header.is-open & {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        &-list {
+            flex-direction: column;
+            gap: 0;
+            padding: 0 16px 8px;
+        }
+
+        &-link {
+            display: block;
+            padding: 16px 0;
+            border-top: 1px solid rgba(v.$color-gold, 0.3);
+        }
+
+        li:first-child &-link {
+            border-top: none;
+        }
+    }
+
+    // --- Hero ---
+    .hero {
+        // 写真はボタンの上までにして、プリンにボタンがかからないようにする（11/26）
+        // 写真の下端はぼかして、下の濃いこげ茶（ボタンの背景）になじませる
+        &-bg {
+            width: 100%;
+            height: calc(100% - 205px);
+            mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+            object-position: 70% 60%;
+        }
+
+        // 右上に縦書きコピー、下にボタン
+        &-inner {
+            grid-template-columns: 1fr auto;
+            padding: 48px 16px 28px 20px;
+        }
+
+        &-catch {
+            grid-column: 2;
+            font-size: 52px; // 11/26 旧44px
+        }
+
+        // 縦積みにして、2つのボタンの幅・高さをそろえる（11/26）
+        &-btns {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 12px;
+
+            .btn {
+                width: 100%;
+                min-width: 0;
+                padding: 18px 24px;
+                font-size: 18px;
+                line-height: 26px;
+            }
+
+            // 枠線の1pxぶん高さがずれないよう、えんじのボタンにも同じ色の枠線をつける
+            .btn.-primary {
+                border: 1px solid v.$color-red;
+            }
+        }
+    }
+
+    // お知らせはボタンと同じく中央に
+    .notice-text {
+        align-items: flex-start;
+        justify-content: center;
+        text-align: left;
+    }
+
+    // --- Story：1画面いっぱいに（見出し＋手紙で画面の高さを埋める）11/26 ---
+    .story {
+        min-height: calc(100svh - var(--hero-offset, 0px) - 32px);
+    }
+
+    .story-letter {
+        flex: 1;
+        // 画面の高さで余った分は、文章の上と文章〜線のあいだに均等に
+        gap: 24px;
+        padding: 56px 24px;
+
+        .story-body {
+            margin-block: auto;
+            gap: 36px;
+        }
+    }
+
+    // --- Menu ---
+    .menu-row {
+        grid-template-columns: 1fr;
+
+        &.-sub {
+            padding-top: 0;
+        }
+    }
+
+    // --- Online shop ---
+    .shop-content {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 24px 24px 32px;
+    }
+
+    .shop-btn {
+        margin-top: 8px;
+    }
+
+    .shop-text br {
+        display: none;
+    }
+
+    // --- Access：外観の写真を3枚とも縦に積む（11/26）---
+    .photos-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}

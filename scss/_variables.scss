@@ -1,0 +1,20 @@
+// ===== Colors =====
+$color-base: #f7eedc;        // ページ背景（クリーム）
+$color-paper: #f7eedc;       // カード・枠内の背景、白い文字 ※11/26 白をなくし、ページ背景のクリームに統一（旧 #fcf8f0）
+$color-brown: #4b2e22;       // ヘッダー・フッター
+$color-text: #3a2419;        // 見出し・本文（濃）
+$color-text-sub: #5c4032;    // 本文（淡）
+$color-dotline: #7a5c4b;     // 点線
+$color-red: #a8453c;         // えんじ（強調）※11/26 仕様書に合わせて #8c2f39 から変更
+$color-gold: #c99a3b;        // 金（飾り罫）
+
+// ===== Fonts =====
+$font-base: "Kaisei Opti", "Yu Mincho", "YuMincho", serif; // ページ全体（見出し・本文・FVのコピーすべて）
+$font-en: "Playfair Display", serif;
+
+// ===== Layout =====
+$inner-width: 1024px;
+$breakpoint-sp: 767px;
+
+// ===== Shape =====
+$radius: 20px;               // 外枠の角丸（内側の枠はここから余白分を引いて計算）

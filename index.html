@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>純喫茶ことり｜固めのプリンと自家焙煎珈琲の喫茶店</title>
+    <meta name="description" content="夫婦ふたりで営む純喫茶ことり。昔ながらの固めのプリンと、ご注文ごとに手動で挽く自家焙煎の珈琲をご用意しています。">
+    <!-- JSが動く環境だけ html に .js を付ける（JSがないときはお知らせを常に表示するため） -->
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <link rel="icon" href="./img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon.png" href="./img/apple-touch-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Kaisei+Opti:wght@400;500;700&family=Playfair+Display:wght@600&display=swap">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..700,0,0&icon_names=arrow_downward,campaign,expand_more,open_in_new,photo_camera,shopping_bag&display=block">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ress@6.0.0/dist/ress.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/main.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ヘッダー -->
+    <header class="header">
+        <div class="header-inner">
+            <h1 class="header-logo">
+                <a href="#top" class="logo">
+                    <img src="./img/logo-cream.svg" alt="純喫茶ことり" width="610" height="361">
+                </a>
+            </h1>
+            <!-- スマホだけ表示するメニューボタン -->
+            <button class="menuBtn" type="button" aria-controls="gnav" aria-expanded="false" aria-label="メニューを開く">
+                <span class="menuBtn-bar"></span>
+                <span class="menuBtn-bar"></span>
+                <span class="menuBtn-bar"></span>
+            </button>
+            <nav class="gnav" id="gnav" aria-label="メインナビゲーション">
+                <ul class="gnav-list">
+                    <li><a href="#story" class="gnav-link">こだわり</a></li>
+                    <li><a href="#menu" class="gnav-link">メニュー</a></li>
+                    <li><a href="#shop" class="gnav-link">オンラインショップ</a></li>
+                    <li><a href="#instagram" class="gnav-link">インスタグラム</a></li>
+                    <li><a href="#access" class="gnav-link">アクセス</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+
+    <main id="top">
+
+        <!-- メインビジュアル -->
+        <section class="hero">
+            <img class="hero-bg" src="./img/hero-kissa.webp" alt="テーブルに置かれた大きな固めのプリンと、奥の席でくつろぐ三毛猫" width="1024" height="1536" fetchpriority="high">
+            <div class="hero-inner">
+                <p class="hero-catch">ようこそ、<br>昭和へ。</p>
+                <div class="hero-btns">
+                    <a href="#access" class="btn -primary">
+                        営業時間・アクセス
+                        <span class="material-symbols-outlined btn-icon" aria-hidden="true">arrow_downward</span>
+                    </a>
+                    <a href="#" class="btn -ghost" target="_blank" rel="noopener">
+                        <span class="material-symbols-outlined btn-icon" aria-hidden="true">shopping_bag</span>
+                        オンラインショップ
+                    </a>
+                </div>
+                <!-- お知らせ -->
+                <!-- data-expires の日付（0時）になると表示されなくなります（JSが動かない環境では常に表示） -->
+                <section class="notice" aria-label="お知らせ" data-expires="2027-01-05">
+                    <p class="notice-text">
+                        <span class="material-symbols-outlined notice-icon" aria-hidden="true">campaign</span>
+                        <span class="notice-msg">12月30日(水)〜<wbr>1月4日(月)は<wbr>お休みします。<br class="notice-br">1月5日(火)から<wbr>通常営業です</span>
+                    </p>
+                </section>
+            </div>
+        </section>
+
+        <!-- こだわり -->
+        <section class="story" id="story">
+            <div class="secTitle">
+                <p class="secTitle-en">Our Story</p>
+                <h2 class="secTitle-ja">こだわり</h2>
+                <span class="secTitle-deco" aria-hidden="true"></span>
+            </div>
+            <div class="story-letter">
+                <div class="story-body">
+                    <p>扉を開けたら、<wbr>そこは昭和。</p>
+                    <p>ほろ苦いカラメルの、<wbr>固めのプリン。<br>ご注文ごとに<wbr>手で挽く、<wbr>深煎りの珈琲。</p>
+                    <p>おひとりでも、<wbr>待ち合わせでも。<br>帰り道に、<wbr>ふらっとでも。</p>
+                    <p>夫婦ふたりと<wbr>猫のむぎが、<wbr>お待ちしています。</p>
+                </div>
+                <div class="story-sign">
+                        <svg width="44" height="48" viewBox="0 0 44 48" aria-hidden="true" fill="none" stroke="#4B2E22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 30 L15 14 Q22 11 29 14 L32 30 Z"/><path d="M15 14 Q22 18 29 14"/><circle cx="22" cy="8" r="3"/><path d="M22 5 q2 -3 5 -3"/><path d="M4 31 Q22 36 40 31"/><path d="M22 34 V42 M15 44 H29"/>
+                        </svg>
+                        <svg width="96" height="64" viewBox="-90 -50 190 125" aria-hidden="true">
+                            <g fill="#4B2E22">
+                                <path d="M-95 62 Q-20 50 95 66" stroke="#4B2E22" stroke-width="5" fill="none" stroke-linecap="round"/>
+                                <path d="M-38 22 L-78 6 L-74 20 L-82 30 L-40 36 Z"/>
+                                <ellipse cx="0" cy="18" rx="46" ry="38"/>
+                                <circle cx="30" cy="-18" r="26"/>
+                                <ellipse cx="14" cy="30" rx="26" ry="20" fill="#F7EEDC"/>
+                                <path d="M-30 4 Q0 -4 14 16 Q-6 36 -34 30 Z" stroke="#F7EEDC" stroke-width="3"/>
+                                <path d="M54 -20 L72 -14 L54 -8 Z"/>
+                                <circle cx="38" cy="-22" r="4.5" fill="#F7EEDC"/>
+                                <circle cx="39" cy="-22" r="2"/>
+                                <circle cx="34" cy="-6" r="6" fill="#A8453C"/>
+                            </g>
+                        </svg>
+                        <svg width="52" height="44" viewBox="0 0 52 44" aria-hidden="true" fill="none" stroke="#4B2E22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10 16 H36 V26 Q36 34 23 34 Q10 34 10 26 Z"/><path d="M36 19 Q44 19 42 25 Q40 29 36 28"/><path d="M4 37 Q23 42 44 37"/><path d="M18 4 q-3 4 0 8 M25 2 q-3 4 0 8"/>
+                        </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- メニュー -->
+        <section class="menu" id="menu">
+            <div class="menu-frame">
+                <div class="secTitle">
+                    <p class="secTitle-en">Menu</p>
+                    <h2 class="secTitle-ja">メニュー</h2>
+                    <span class="secTitle-deco" aria-hidden="true"></span>
+                </div>
+
+                <div class="menu-row -main">
+                    <article class="menuCard -large">
+                        <div class="menuCard-img">
+                            <img src="./img/menu-cream-soda.webp" alt="バニラアイスとさくらんぼがのったクリームソーダ" width="1120" height="700" loading="lazy">
+                        </div>
+                        <div class="menuCard-head">
+                            <h3 class="menuCard-name">クリーム<wbr>ソーダ</h3>
+                            <div class="menuCard-priceWrap">
+                                <span class="menuCard-line" aria-hidden="true"></span>
+                                <p class="menuCard-price">¥650</p>
+                            </div>
+                        </div>
+                        <p class="menuCard-desc">懐かしさと<wbr>かわいさが<wbr>詰まった、<wbr>喫茶店の定番。</p>
+                    </article>
+                    <article class="menuCard -large">
+                        <div class="menuCard-img -pudding">
+                            <img src="./img/pudding-menu.webp" alt="さくらんぼとホイップをのせた、銀の器の固めのプリン" width="1120" height="700" loading="lazy">
+                        </div>
+                        <div class="menuCard-head">
+                            <h3 class="menuCard-name">固めの<wbr>プリン</h3>
+                            <div class="menuCard-priceWrap">
+                                <span class="menuCard-line" aria-hidden="true"></span>
+                                <p class="menuCard-price">¥530</p>
+                            </div>
+                        </div>
+                        <p class="menuCard-desc">どこか<wbr>ほっとする、<wbr>昔ながらの<wbr>味わい。</p>
+                    </article>
+                </div>
+
+                <div class="menu-row -sub">
+                    <article class="menuCard">
+                        <div class="menuCard-img -coffee">
+                            <img src="./img/menu-coffee.webp" alt="白いカップに入った自家焙煎ブレンド珈琲" width="1120" height="700" loading="lazy">
+                        </div>
+                        <div class="menuCard-body">
+                            <div class="menuCard-head">
+                                <h3 class="menuCard-name">自家焙煎<wbr>ブレンド珈琲</h3>
+                                <div class="menuCard-priceWrap">
+                                    <span class="menuCard-line" aria-hidden="true"></span>
+                                    <p class="menuCard-price">¥280</p>
+                                </div>
+                            </div>
+                            <p class="menuCard-desc">挽きたての<wbr>香りに<wbr>包まれる、<wbr>至福の一杯。</p>
+                        </div>
+                    </article>
+                    <article class="menuCard -limited">
+                        <div class="menuCard-img -milkshake">
+                            <img src="./img/menu-milkshake.webp" alt="冬の限定メニュー ホットミルクセーキ" width="1120" height="700" loading="lazy">
+                        </div>
+                        <div class="menuCard-body">
+                            <p class="menuCard-badge">冬の限定メニュー</p>
+                            <div class="menuCard-head">
+                                <h3 class="menuCard-name">ホット<wbr>ミルクセーキ</h3>
+                                <div class="menuCard-priceWrap">
+                                    <span class="menuCard-line" aria-hidden="true"></span>
+                                    <p class="menuCard-price">¥650</p>
+                                </div>
+                            </div>
+                            <p class="menuCard-desc">寒い日に<wbr>恋しくなる、<wbr>懐かしく<wbr>優しい甘さ。</p>
+                        </div>
+                    </article>
+                </div>
+
+                <p class="menu-note">※価格は<wbr>税込です。<br class="menu-noteBr">季節の<wbr>限定メニューは <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+                    で<wbr>お知らせしています</p>
+            </div>
+        </section>
+
+        <!-- オンラインショップ -->
+        <section class="shop" id="shop">
+            <div class="secTitle">
+                <p class="secTitle-en">Online Shop</p>
+                <h2 class="secTitle-ja">オンラインショップ</h2>
+                <span class="secTitle-deco" aria-hidden="true"></span>
+            </div>
+
+            <div class="shop-content">
+                <div class="shop-img">
+                    <img src="./img/shop-beans.webp" alt="純喫茶ことりのロゴと小鳥のラベルが付いた豆袋と、木のスプーンに盛った自家焙煎の珈琲豆" width="960" height="840" loading="lazy">
+                </div>
+                <div class="shop-body">
+                    <h3 class="shop-title">おうちでも、<wbr>ことりの珈琲を</h3>
+                    <p class="shop-text">ご自宅でも<wbr>ことりの味を<wbr>楽しめるよう、<br><wbr>自家焙煎の<wbr>珈琲豆を<wbr>オンラインショップで<br><wbr>お届けしています。<br><wbr>豆はお店でも<wbr>販売しています。</p>
+                </div>
+                <a href="https://thebase.com" class="btn shop-btn" target="_blank" rel="noopener">
+                    <span class="material-symbols-outlined btn-icon" aria-hidden="true">shopping_bag</span>
+                    オンラインショップで<wbr>豆を見る
+                </a>
+            </div>
+        </section>
+
+        <!-- Instagram -->
+        <section class="insta" id="instagram">
+            <div class="secTitle">
+                <p class="secTitle-en">Instagram</p>
+                <h2 class="secTitle-ja">インスタグラム</h2>
+                <span class="secTitle-deco" aria-hidden="true"></span>
+            </div>
+
+            <div class="insta-head">
+                <p class="insta-account">@kissa_kotori</p>
+                <p class="insta-text">季節の<wbr>限定メニューや、<wbr>看板猫むぎの<wbr>毎日を<wbr>投稿しています。</p>
+            </div>
+
+            <ul class="insta-grid">
+                <li><a href="https://instagram.com" target="_blank" rel="noopener"><img src="./img/pudding-menu.webp" alt="固めのプリンの写真をインスタグラムで見る" width="1120" height="700" loading="lazy"></a></li>
+                <li><a href="https://instagram.com" target="_blank" rel="noopener"><img src="./img/gallery-mugi.webp" alt="看板猫のむぎの写真をインスタグラムで見る" width="960" height="720" loading="lazy"></a></li>
+                <li><a href="https://instagram.com" target="_blank" rel="noopener"><img src="./img/menu-cream-soda.webp" alt="クリームソーダの写真をインスタグラムで見る" width="1120" height="700" loading="lazy"></a></li>
+                <li><a href="https://instagram.com" target="_blank" rel="noopener"><img src="./img/gallery-grind.webp" alt="珈琲豆を手で挽くマスターの写真をインスタグラムで見る" width="960" height="720" loading="lazy"></a></li>
+                <li><a href="https://instagram.com" target="_blank" rel="noopener"><img src="./img/menu-milkshake.webp" alt="ホットミルクセーキの写真をインスタグラムで見る" width="1120" height="700" loading="lazy"></a></li>
+                <li><a href="https://instagram.com" target="_blank" rel="noopener"><img src="./img/gallery-couple.webp" alt="店主の夫婦の写真をインスタグラムで見る" width="960" height="720" loading="lazy"></a></li>
+            </ul>
+
+            <a href="https://instagram.com" class="btn insta-btn" target="_blank" rel="noopener">
+                <span class="material-symbols-outlined btn-icon" aria-hidden="true">photo_camera</span>
+                Instagramを<wbr>フォローする
+            </a>
+        </section>
+
+        <!-- アクセス -->
+        <section class="access" id="access">
+            <div class="access-inner">
+                <div class="secTitle">
+                    <p class="secTitle-en">Access</p>
+                    <h2 class="secTitle-ja">アクセス</h2>
+                    <span class="secTitle-deco" aria-hidden="true"></span>
+                </div>
+
+                <!-- ことりのショップカード -->
+                <div class="accessCard">
+                    <div class="accessCard-map">
+                        <div class="map-area" role="img" aria-label="〇〇駅から学生街の通りを右へ。古本屋を過ぎた先、通りの左手に純喫茶ことり（徒歩5分）"></div>
+                        <a href="https://google.com/maps" class="accessCard-mapLink" target="_blank" rel="noopener">
+                            Googleマップで開く
+                            <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+                        </a>
+                    </div>
+
+                    <div class="accessCard-info">
+                        <div class="accessCard-head">
+                            <svg class="accessCard-bird" width="64" height="44" viewBox="-90 -50 190 125" aria-hidden="true"><g fill="#4B2E22"><path d="M-95 62 Q-20 50 95 66" stroke="#4B2E22" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-38 22 L-78 6 L-74 20 L-82 30 L-40 36 Z"/><ellipse cx="0" cy="18" rx="46" ry="38"/><circle cx="30" cy="-18" r="26"/><ellipse cx="14" cy="30" rx="26" ry="20" fill="#F7EEDC"/><path d="M-30 4 Q0 -4 14 16 Q-6 36 -34 30 Z" stroke="#F7EEDC" stroke-width="3"/><path d="M54 -20 L72 -14 L54 -8 Z"/><circle cx="38" cy="-22" r="4.5" fill="#F7EEDC"/><circle cx="39" cy="-22" r="2"/><circle cx="34" cy="-6" r="6" fill="#A8453C"/></g></svg>
+                            <p class="accessCard-name">純喫茶ことり</p>
+                        </div>
+                        <dl class="accessCard-hours">
+                            <div>
+                                <dt>営業時間</dt>
+                                <dd>11:00〜19:00</dd>
+                            </div>
+                            <div>
+                                <dt>定休日</dt>
+                                <dd>水曜日</dd>
+                            </div>
+                        </dl>
+                        <p class="accessCard-holiday">年末年始<wbr>（12月30日〜<wbr>1月4日）は<wbr>お休みです</p>
+                        <dl class="accessCard-list">
+                            <div>
+                                <dt>住所</dt>
+                                <dd>東京都〇〇区〇〇1-2-3 〇〇ビル1階</dd>
+                            </div>
+                            <div>
+                                <dt>電話番号</dt>
+                                <dd><a href="tel:0300000000">03-0000-0000</a></dd>
+                            </div>
+                            <div>
+                                <dt>最寄り駅</dt>
+                                <dd>〇〇駅から徒歩5分</dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <!-- 外観の写真は、見たい人だけが開く -->
+                    <details class="accessCard-photos">
+                        <summary>
+                            お店の外観を見る
+                            <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+                        </summary>
+                        <div class="photos">
+                    <figure class="photo">
+                        <div class="photo-img -wide">
+                            <img src="./img/access-entrance.webp" alt="ロゴと小鳥の看板と、えんじ色の日よけがかかった純喫茶ことりの入り口" width="1280" height="720" loading="lazy">
+                        </div>
+                        <figcaption class="photo-caption">この看板と、<wbr>えんじ色の日よけが<wbr>目印です</figcaption>
+                    </figure>
+                    <div class="photos-row">
+                        <figure class="photo">
+                            <div class="photo-img">
+                                <img src="./img/access-building.webp" alt="純喫茶ことりがあるビル全体。1階にえんじ色の日よけ" width="1200" height="800" loading="lazy">
+                            </div>
+                            <figcaption class="photo-caption">ビルの1階が<wbr>お店です</figcaption>
+                        </figure>
+                        <figure class="photo">
+                            <div class="photo-img">
+                                <img src="./img/access-street.webp" alt="学生街の通りから見た純喫茶ことり。右手にえんじ色の日よけ" width="1200" height="800" loading="lazy">
+                            </div>
+                            <figcaption class="photo-caption">通りの右手に<wbr>見えてきます</figcaption>
+                        </figure>
+                    </div>
+                </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-logo">
+                <img src="./img/logo-cream.svg" alt="純喫茶ことり" width="610" height="361" loading="lazy">
+            </div>
+            <div class="footer-address">
+                <p>東京都〇〇区〇〇1-2-3 〇〇ビル1階</p>
+                <p>営業時間：<wbr>11:00〜19:00<wbr>（水曜定休）</p>
+            </div>
+            <ul class="footer-links">
+                <li>
+                    <a href="https://instagram.com" target="_blank" rel="noopener">
+                        <span class="material-symbols-outlined" aria-hidden="true">photo_camera</span>
+                        Instagram
+                    </a>
+                </li>
+                <li>
+                    <a href="https://thebase.com" target="_blank" rel="noopener">
+                        <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+                        オンラインショップ
+                    </a>
+                </li>
+            </ul>
+            <p class="footer-copy"><small>&copy; 純喫茶ことり</small></p>
+        </div>
+    </footer>
+</body>
+
+</html>

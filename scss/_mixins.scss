@@ -1,0 +1,57 @@
+@use "variables" as v;
+
+@mixin sp {
+    @media (max-width: v.$breakpoint-sp) {
+        @content;
+    }
+}
+
+@mixin hover {
+    @media (hover: hover) {
+        &:hover {
+            @content;
+        }
+    }
+}
+
+// 下線つきのテキストリンク（こげ茶＋からし色の下線）
+@mixin text-link($offset: 2px) {
+    color: v.$color-brown;
+    text-decoration: underline;
+    text-decoration-color: v.$color-gold;
+    text-underline-offset: $offset;
+
+    @include hover {
+        opacity: 0.7;
+    }
+}
+
+// ナビ・フッターのリンク文字
+@mixin nav-text {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0.3px;
+
+    @include hover {
+        opacity: 0.7;
+    }
+}
+
+// 「ことり」のラベルと同じ、こげ茶の細い二重線の枠（手紙・豆袋・看板でそろえる）
+@mixin paper-frame {
+    position: relative;
+    border: 2px solid v.$color-brown;
+    border-radius: v.$radius; // ほかのカードと同じ角の丸さ（11/26）
+    background: v.$color-base;
+    box-shadow: 0 10px 24px rgba(v.$color-text, 0.1);
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 6px;
+        border: 1px solid v.$color-brown;
+        border-radius: v.$radius - 8px; // 外枠 − (枠線2px + 余白6px)
+        pointer-events: none;
+    }
+}
