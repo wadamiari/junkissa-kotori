@@ -18,6 +18,7 @@
 // 9. Access ...... .access / .accessCard / .photos / .photo
 // 10. Footer ..... .footer
 // 11. SP ......... スマホ（767px以下）のレイアウト変更
+// 12. Loading .... はじめて開いたときのローディング（12/2 追加）
 // =====================================
 
 // =====================================
@@ -31,7 +32,9 @@
 html {
     // ページ内リンクをスムーズにスクロールし、ヘッダーの分だけ上をあけて止める
     scroll-behavior: smooth;
-    scroll-padding-top: 65px;
+    // 12/2 ヘッダーを80pxにしたので、ナビで飛んだときに英語の見出しが隠れていた → ヘッダーの高さ＋16px あける
+    // （--hero-offset はヘッダーの高さ。js/main.js で設定。JSが動かないときは 80px）
+    scroll-padding-top: calc(var(--hero-offset, 80px) + 16px);
 }
 
 body {
@@ -219,6 +222,7 @@ ul {
 
 // ロゴ
 .logo {
+    position: relative;
     display: inline-flex;
     flex-direction: column;
 
@@ -227,7 +231,18 @@ ul {
     }
 
     > img {
-        width: 96px; // ヘッダーを高くした分、ロゴも少し大きく（11/26）
+        // 12/2 小鳥入りのロゴ（790×364）に。文字の大きさが前（610幅のロゴを96px）と同じになるよう124px
+        width: 124px;
+    }
+
+    // ロゴの中の小鳥の位置（ローディングで、動く小鳥がここへ飛んでくる）
+    &-bird {
+        position: absolute;
+        top: 0;
+        left: 68.7%;
+        width: 31.3%;
+        height: 52%;
+        pointer-events: none;
     }
 }
 
@@ -265,7 +280,26 @@ ul {
     &-link {
         color: v.$color-base;
         @include m.nav-text;
+
+        // アクセス：FVを過ぎたら（こだわりに入ったら）赤いボタンにする（12/2）
+        // .is-pastHero は js/main.js で .header に付ける
+        &.-access {
+            border-radius: 999px;
+            transition: background 0.3s, padding 0.3s;
+
+            .header.is-pastHero & {
+                padding: 10px 26px; // 12/2 アクセスだけ少し大きく
+                background: v.$color-red;
+                font-weight: 700;
+                font-size: 17px;
+            }
+        }
     }
+}
+
+// スマホだけ：FVを過ぎたら、ハンバーガーメニューの左隣に赤いアクセスボタンを出す（12/2）
+.header-access {
+    display: none;
 }
 
 // ハンバーガーメニューのボタン（スマホだけ表示）
@@ -1077,7 +1111,7 @@ ul {
         flex-direction: column;
 
         img {
-            width: 80px;
+            width: 104px; // 12/2 小鳥入りのロゴに。文字の大きさは前（80px）と同じ
         }
     }
 
@@ -1144,6 +1178,34 @@ ul {
         display: flex;
     }
 
+    .header-access {
+        display: block;
+        margin-left: auto; // ハンバーガーメニューの左隣に寄せる
+        margin-right: 4px;
+        padding: 9px 20px; // 12/2 少し大きく（旧 6px 16px・14px）
+        border-radius: 999px;
+        background: v.$color-red;
+        color: v.$color-base;
+        font-weight: 700;
+        font-size: 16px;
+        line-height: 22px;
+        letter-spacing: 0.5px;
+        visibility: hidden;
+        opacity: 0;
+        translate: 0 -6px;
+        transition: opacity 0.3s, translate 0.3s, visibility 0.3s;
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+
+        .header.is-pastHero & {
+            visibility: visible;
+            opacity: 1;
+            translate: 0 0;
+        }
+    }
+
     // メニューはヘッダーの下に重ねて出す（ヘッダーの高さは変わらない）
     .gnav {
         position: absolute;
@@ -1179,6 +1241,15 @@ ul {
 
         li:first-child &-link {
             border-top: none;
+        }
+
+        // メニューの中の「アクセス」は、赤いボタンにしない（ほかのリンクとそろえる）
+        .header.is-pastHero &-link.-access {
+            padding: 16px 0;
+            border-radius: 0;
+            background: none;
+            font-weight: 500;
+            font-size: 16px;
         }
     }
 
@@ -1277,5 +1348,270 @@ ul {
     .photos-row {
         grid-template-columns: 1fr;
         gap: 16px;
+    }
+}
+
+// =====================================
+// 12. Loading（はじめて開いたときだけ）12/2 追加
+// =====================================
+// 流れ：小鳥が飛んでくる → ドアをツンツン → ドアが開く → 小鳥が飛び込む → お店に吸い込まれる
+//       → 小鳥がロゴの小鳥の位置へ飛んでロゴに入れ替わる → FVの画面全体がふわっと出る
+// html に .is-loading があるあいだだけ表示する（index.html の <head> の script で付ける）
+// 2回目以降（同じタブ）・動きを減らす設定・JSが動かないときは付かないので、すぐにページが見える
+// 動きと秒数は js/main.js（いちばん上の TIMING）
+
+html.is-loading {
+    overflow: hidden; // ローディング中はスクロールさせない
+}
+
+.loader {
+    // ドアの大きさ（幅）と床の高さ。ここを変えるだけで調整できる（ドアの縦は幅の1.8倍）
+    --dw: 170px;
+    --dh: calc(var(--dw) * 1.8);
+    --floor: 72%;
+
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000; // ヘッダー（100）より手前
+    overflow: hidden;
+    // クリーム色のレンガの壁（色ムラ・ざらつき・まわりを少し暗く）
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .1  0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url%28%23n%29'/%3E%3C/svg%3E"),
+        radial-gradient(ellipse 75% 65% at 50% 50%, transparent 50%, rgba(90, 60, 30, 0.14) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='72'%3E%3Crect width='192' height='72' fill='%23D9C6A0'/%3E%3Crect x='0.8' y='0.8' width='46.4' height='10.4' fill='%23F5EAD2'/%3E%3Crect x='48.8' y='0.8' width='46.4' height='10.4' fill='%23EEDFC0'/%3E%3Crect x='96.8' y='0.8' width='46.4' height='10.4' fill='%23EADAB8'/%3E%3Crect x='144.8' y='0.8' width='46.4' height='10.4' fill='%23E8D6B2'/%3E%3Crect x='192.8' y='0.8' width='46.4' height='10.4' fill='%23F2E5C9'/%3E%3Crect x='-23.2' y='12.8' width='46.4' height='10.4' fill='%23F2E5C9'/%3E%3Crect x='168.8' y='12.8' width='46.4' height='10.4' fill='%23F2E5C9'/%3E%3Crect x='24.8' y='12.8' width='46.4' height='10.4' fill='%23F0E2C5'/%3E%3Crect x='72.8' y='12.8' width='46.4' height='10.4' fill='%23F2E5C9'/%3E%3Crect x='120.8' y='12.8' width='46.4' height='10.4' fill='%23F5EAD2'/%3E%3Crect x='168.8' y='12.8' width='46.4' height='10.4' fill='%23F0E2C5'/%3E%3Crect x='0.8' y='24.8' width='46.4' height='10.4' fill='%23F2E5C9'/%3E%3Crect x='48.8' y='24.8' width='46.4' height='10.4' fill='%23F0E2C5'/%3E%3Crect x='96.8' y='24.8' width='46.4' height='10.4' fill='%23EEDFC0'/%3E%3Crect x='144.8' y='24.8' width='46.4' height='10.4' fill='%23F2E5C9'/%3E%3Crect x='192.8' y='24.8' width='46.4' height='10.4' fill='%23F2E5C9'/%3E%3Crect x='-23.2' y='36.8' width='46.4' height='10.4' fill='%23EADAB8'/%3E%3Crect x='168.8' y='36.8' width='46.4' height='10.4' fill='%23EADAB8'/%3E%3Crect x='24.8' y='36.8' width='46.4' height='10.4' fill='%23EADAB8'/%3E%3Crect x='72.8' y='36.8' width='46.4' height='10.4' fill='%23F2E5C9'/%3E%3Crect x='120.8' y='36.8' width='46.4' height='10.4' fill='%23EEDFC0'/%3E%3Crect x='168.8' y='36.8' width='46.4' height='10.4' fill='%23F2E5C9'/%3E%3Crect x='0.8' y='48.8' width='46.4' height='10.4' fill='%23F0E2C5'/%3E%3Crect x='48.8' y='48.8' width='46.4' height='10.4' fill='%23EADAB8'/%3E%3Crect x='96.8' y='48.8' width='46.4' height='10.4' fill='%23F2E5C9'/%3E%3Crect x='144.8' y='48.8' width='46.4' height='10.4' fill='%23F0E2C5'/%3E%3Crect x='192.8' y='48.8' width='46.4' height='10.4' fill='%23F2E5C9'/%3E%3Crect x='-23.2' y='60.8' width='46.4' height='10.4' fill='%23EEDFC0'/%3E%3Crect x='168.8' y='60.8' width='46.4' height='10.4' fill='%23EEDFC0'/%3E%3Crect x='24.8' y='60.8' width='46.4' height='10.4' fill='%23E8D6B2'/%3E%3Crect x='72.8' y='60.8' width='46.4' height='10.4' fill='%23E8D6B2'/%3E%3Crect x='120.8' y='60.8' width='46.4' height='10.4' fill='%23F0E2C5'/%3E%3Crect x='168.8' y='60.8' width='46.4' height='10.4' fill='%23F2E5C9'/%3E%3C/svg%3E") repeat;
+
+    .is-loading & {
+        display: block;
+    }
+
+    @media (min-width: 768px) {
+        --dw: clamp(200px, 32svh, 300px);
+        --floor: 76%;
+    }
+
+    &-skip {
+        position: absolute;
+        right: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        z-index: 2;
+        padding: 6px 18px;
+        border: 1px solid v.$color-brown;
+        border-radius: 999px;
+        background: rgba(v.$color-base, 0.9);
+        color: v.$color-brown;
+        font-size: 14px;
+        line-height: 20px;
+        cursor: pointer;
+    }
+}
+
+// 床：テラコッタのタイル → 段差 → 歩道 → 道路
+.loader-floor {
+    position: absolute;
+    top: var(--floor);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.loader-tiles {
+    flex: 0 0 42%;
+    background:
+        linear-gradient(rgba(40, 20, 10, 0.35), transparent 22%), // 壁ぎわの影
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .1  0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url%28%23n%29'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Crect width='120' height='60' fill='%23B5826C'/%3E%3Crect x='0.6' y='0.6' width='28.8' height='13.8' fill='%23A4654E'/%3E%3Crect x='30.6' y='0.6' width='28.8' height='13.8' fill='%23A4654E'/%3E%3Crect x='60.6' y='0.6' width='28.8' height='13.8' fill='%2393553F'/%3E%3Crect x='90.6' y='0.6' width='28.8' height='13.8' fill='%23A0614B'/%3E%3Crect x='120.6' y='0.6' width='28.8' height='13.8' fill='%239A5A44'/%3E%3Crect x='-14.4' y='15.6' width='28.8' height='13.8' fill='%23A0614B'/%3E%3Crect x='105.6' y='15.6' width='28.8' height='13.8' fill='%23A0614B'/%3E%3Crect x='15.6' y='15.6' width='28.8' height='13.8' fill='%23A4654E'/%3E%3Crect x='45.6' y='15.6' width='28.8' height='13.8' fill='%239A5A44'/%3E%3Crect x='75.6' y='15.6' width='28.8' height='13.8' fill='%23A86A53'/%3E%3Crect x='105.6' y='15.6' width='28.8' height='13.8' fill='%2393553F'/%3E%3Crect x='0.6' y='30.6' width='28.8' height='13.8' fill='%239A5A44'/%3E%3Crect x='30.6' y='30.6' width='28.8' height='13.8' fill='%23A4654E'/%3E%3Crect x='60.6' y='30.6' width='28.8' height='13.8' fill='%23A0614B'/%3E%3Crect x='90.6' y='30.6' width='28.8' height='13.8' fill='%23A4654E'/%3E%3Crect x='120.6' y='30.6' width='28.8' height='13.8' fill='%23A86A53'/%3E%3Crect x='-14.4' y='45.6' width='28.8' height='13.8' fill='%23A4654E'/%3E%3Crect x='105.6' y='45.6' width='28.8' height='13.8' fill='%23A4654E'/%3E%3Crect x='15.6' y='45.6' width='28.8' height='13.8' fill='%239A5A44'/%3E%3Crect x='45.6' y='45.6' width='28.8' height='13.8' fill='%23A0614B'/%3E%3Crect x='75.6' y='45.6' width='28.8' height='13.8' fill='%23A4654E'/%3E%3Crect x='105.6' y='45.6' width='28.8' height='13.8' fill='%23A4654E'/%3E%3C/svg%3E") repeat;
+}
+
+.loader-step {
+    flex: 0 0 8%;
+    background: linear-gradient(#8a4f3c, #6f3d2e);
+}
+
+.loader-walk {
+    flex: 0 0 22%;
+    border-bottom: 2px solid #8f8977;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .1  0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url%28%23n%29'/%3E%3C/svg%3E"), linear-gradient(#b8b19f, #a9a28f);
+}
+
+.loader-road {
+    flex: 1;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .1  0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url%28%23n%29'/%3E%3C/svg%3E"), #85827a;
+}
+
+// ドア（ひさし・枠・扉・マットをまとめた箱。お店に入るときはこの箱ごと拡大する）
+.loader-door {
+    position: absolute;
+    top: calc(var(--floor) - var(--dh));
+    left: calc(50% - var(--dw) / 2);
+    width: var(--dw);
+    height: var(--dh);
+    perspective: 800px;
+}
+
+.loader-mat {
+    position: absolute;
+    top: calc(100% + 2px);
+    right: 4%;
+    left: 4%;
+    height: calc(var(--dw) * 0.13);
+    border-radius: 3px;
+    background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 5px), #3f4241;
+    box-shadow: 0 2px 3px rgba(30, 15, 5, 0.45);
+}
+
+// 赤いひさし（awning.svg）＋店名はHTMLの文字
+.loader-awning {
+    position: absolute;
+    bottom: calc(100% + var(--dw) * 0.04);
+    left: 50%;
+    width: calc(var(--dw) * 1.3);
+    translate: -50% 0;
+
+    img {
+        width: 100%;
+        filter: drop-shadow(0 7px 6px rgba(40, 20, 10, 0.4));
+    }
+
+    // 布のたるみ
+    &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        height: 71%;
+        background:
+            repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.07) 0 2px, transparent 2px calc(var(--dw) * 0.1)),
+            linear-gradient(rgba(255, 255, 255, 0.2), transparent 45%, rgba(0, 0, 0, 0.18));
+        pointer-events: none;
+    }
+
+    span {
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        height: 71%; // 波形より上の、平らなところの真ん中
+        font-weight: 700;
+        font-size: calc(var(--dw) * 0.09);
+        letter-spacing: 0.15em;
+        white-space: nowrap;
+        color: v.$color-base;
+        text-shadow: 0 1px 2px rgba(40, 10, 10, 0.5);
+    }
+}
+
+// 扉の奥の光（扉が開くと見える）
+.loader-glow {
+    position: absolute;
+    inset: 4.44% 8%; // 枠の内側（枠の太さ 16 ÷ 360・200）
+    background: radial-gradient(circle at 50% 45%, #f3d9a4 0%, #dda55e 55%, #b5773a 100%);
+}
+
+.loader-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 5px 7px rgba(40, 20, 10, 0.45));
+}
+
+// 片開きの扉（door-leaf.svg は扉だけの 168×328 なので、枠の内側に置く）
+// 左側の蝶番を軸に、手前に開く
+.loader-leaf {
+    position: absolute;
+    inset: 4.44% 8%;
+    transform-origin: 0 50%;
+
+    img {
+        width: 100%;
+        height: 100%;
+    }
+
+    // 使いこまれた木：ムラのある木目・色の濃いところとはげたところ・下のほうの汚れ・取っ手のまわりのすり減り
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(ellipse 14% 12% at 92% 52%, rgba(255, 225, 180, 0.1), transparent),
+            linear-gradient(transparent 82%, rgba(25, 12, 5, 0.3)),
+            linear-gradient(100deg, rgba(255, 255, 255, 0.05), transparent 35%, transparent 70%, rgba(0, 0, 0, 0.12)),
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='208' height='328' viewBox='0 0 208 328' preserveAspectRatio='none'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.14 .006' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .1  0 0 0 0 .05  0 0 0 0 .02  0 0 0 1.8 -.6'/%3E%3C/filter%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .01' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .1  0 0 0 0 .05  0 0 0 0 .02  0 0 0 1.4 -.6'/%3E%3C/filter%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.025 .012' numOctaves='2' seed='21'/%3E%3CfeColorMatrix values='0 0 0 0 .6  0 0 0 0 .45  0 0 0 0 .3  0 0 0 .5 -.25'/%3E%3C/filter%3E%3Crect width='208' height='328' filter='url%28%23g%29'/%3E%3Crect width='208' height='328' filter='url%28%23b%29'/%3E%3Crect width='208' height='328' filter='url%28%23w%29'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+        // ガラスの部分には木目をのせない（ガラスの位置：扉の左から25・上から20、118×180）
+        mask:
+            linear-gradient(#000 0 0),
+            linear-gradient(#000 0 0) calc(var(--dw) * 0.125) calc(var(--dw) * 0.1) / calc(var(--dw) * 0.59) calc(var(--dw) * 0.9) no-repeat;
+        mask-composite: exclude;
+        pointer-events: none;
+    }
+}
+
+// 金色の取っ手のつや
+.loader-shine {
+    position: absolute;
+    top: 43.9%;
+    left: 90.48%;
+    width: 4.17%;
+    height: 17.07%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, transparent 20%, rgba(255, 250, 220, 0.75) 45%, transparent 75%);
+}
+
+// ひさしの影と、戸口のくぼみの影
+.loader-shade {
+    position: absolute;
+    inset: 4.44% 8%;
+    background: linear-gradient(rgba(25, 12, 5, 0.5), transparent 24%);
+    box-shadow: inset 4px 0 6px rgba(0, 0, 0, 0.3), inset -4px 0 6px rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+}
+
+// 動く小鳥（bird.svg を index.html に直接書いて、羽だけ動かす。大きさは main.js でドアに合わせる）
+.loaderBird {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1001; // ローディングとヘッダーより手前
+    pointer-events: none;
+
+    &[hidden] {
+        display: none;
+    }
+
+    &-inner {
+        position: absolute;
+        inset: 0;
+        transform-origin: 50% 100%; // ツンツンは足もとを軸に前へ傾ける
+    }
+
+    &-svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        // クリーム色の壁の前でも見えるよう、ふちを少し濃く
+        filter: drop-shadow(0 0 0.6px rgba(v.$color-brown, 0.9)) drop-shadow(0 1px 1.5px rgba(40, 20, 10, 0.5));
+    }
+
+    &-wing {
+        transform-box: fill-box;
+        transform-origin: 50% 10%;
+    }
+
+    &.is-flying &-wing {
+        animation: bird-flap 0.14s ease-in-out infinite alternate;
+    }
+}
+
+@keyframes bird-flap {
+    to {
+        scale: 1 -0.9;
     }
 }

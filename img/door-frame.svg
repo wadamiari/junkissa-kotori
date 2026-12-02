@@ -1,0 +1,6 @@
+<svg width="200" height="360" viewBox="0 0 200 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="stroke0_1_3" fill="white">
+<path d="M0 0H200V360H0V0Z"/>
+</mask>
+<path id="door-frame" d="M0 0H200V360H0V0Z" stroke-width="32" stroke="#2E1C12" mask="url(#stroke0_1_3)"/>
+</svg>
